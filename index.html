@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lu Wei | Personal Homepage</title>
+  <meta name="description" content="Lu Wei 的个人学术主页" />
+  <style>
+    :root {
+      --primary: #114a8d;
+      --primary-dark: #0d3970;
+      --accent: #1d6fd6;
+      --bg: #f5f8fc;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #5f6b7a;
+      --line: #d8e2ef;
+      --shadow: 0 10px 30px rgba(17, 74, 141, 0.08);
+      --max-width: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(216, 226, 239, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.96rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eaf2fb 0%, #f8fbff 55%, #eef5fd 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 42px;
+      align-items: center;
+      padding: 48px 0;
+    }
+
+    .profile-card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      border: 1px solid rgba(216, 226, 239, 0.7);
+    }
+
+    .avatar {
+      width: 100%;
+      aspect-ratio: 1 / 1.1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #eef4fb;
+    }
+
+    .avatar-note {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--primary-dark);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-text p {
+      margin: 0 0 18px;
+      font-size: 1rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      background: rgba(29, 111, 214, 0.08);
+      color: var(--primary);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #f7faff;
+      text-decoration: none;
+    }
+
+    main {
+      padding: 34px 0 70px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid rgba(216, 226, 239, 0.75);
+      margin-bottom: 24px;
+    }
+
+    section h2 {
+      margin: 0 0 18px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+      color: var(--primary-dark);
+      font-size: 1.28rem;
+    }
+
+    .info-list, .timeline, .paper-list, .bullet-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info-list li, .timeline li, .paper-list li, .bullet-list li {
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .news-item {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .news-date {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 10px;
+    }
+
+    .contact-box {
+      background: linear-gradient(180deg, #fbfdff 0%, #f2f7fd 100%);
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    code.inline {
+      background: #eef4fb;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--primary-dark);
+      font-family: Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding: 12px 0;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+
+      .hero-inner {
+        padding: 28px 0 36px;
+      }
+
+      section {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Lu Wei / 吕巍</div>
+      <nav class="nav-links">
+        <a href="#about">个人简介</a>
+        <a href="#research">研究方向</a>
+        <a href="#projects">项目与论文</a>
+        <a href="#teaching">教学招生</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="profile-card">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/24987464?v=4" alt="Lu Wei" />
+        <div class="avatar-note">当前使用的是 GitHub 头像，你可以稍后替换为正式证件照或学术照片。</div>
+      </div>
+
+      <div class="hero-text">
+        <h1>Lu Wei / 吕巍</h1>
+        <p class="subtitle">个人学术主页 · GitHub Pages 版本</p>
+        <p>
+          欢迎访问我的个人主页。该页面参考了国内高校教师主页的布局方式，适合展示
+          <span class="highlight">个人简介、研究方向、科研项目、代表论文、教学与招生信息</span>。
+          当前内容已为你预置为可直接修改的模板，后续只需要替换文字即可正式使用。
+        </p>
+
+        <div class="tag-row">
+          <span class="tag">智能网联汽车安全</span>
+          <span class="tag">网络与信息安全</span>
+          <span class="tag">隐私保护</span>
+          <span class="tag">学术主页</span>
+        </div>
+
+        <div class="button-row">
+          <a class="btn btn-primary" href="mailto:your_email@example.com">联系我</a>
+          <a class="btn btn-secondary" href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <div>
+        <section id="about">
+          <h2>个人简介</h2>
+          <p>
+            我目前从事 <strong>智能网联汽车安全、网络安全与隐私保护</strong> 相关研究。
+            本页面可用于展示个人学术履历、科研成果、项目情况与招生信息。
+            若你希望与学院主页风格更接近，可以继续补充单位名称、职称、导师身份、办公室地址等内容。
+          </p>
+          <ul class="info-list">
+            <li><strong>单位：</strong>请在此填写你的学校 / 学院 / 实验室名称</li>
+            <li><strong>职称：</strong>请填写讲师 / 副教授 / 教授 / 博士研究生等信息</li>
+            <li><strong>邮箱：</strong><a href="mailto:your_email@example.com">your_email@example.com</a></li>
+            <li><strong>办公地点：</strong>请填写具体办公室或实验室地址</li>
+            <li><strong>个人简介：</strong>这里建议写 120–180 字，概括研究基础、研究兴趣和代表性成果。</li>
+          </ul>
+          <p class="small">
+            提示：你可以直接在 <code class="inline">index.html</code> 中搜索 <code class="inline">your_email@example.com</code> 或“请填写”来快速替换模板内容。
+          </p>
+        </section>
+
+        <section id="research">
+          <h2>研究方向</h2>
+          <ul class="bullet-list">
+            <li>智能网联汽车安全防护</li>
+            <li>车联网通信安全与身份认证</li>
+            <li>数据安全与隐私保护</li>
+            <li>应用密码学 / 区块链 / 可信计算（可按需保留或删除）</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>教育与工作经历</h2>
+          <ul class="timeline">
+            <li><strong>20XX – 至今：</strong> 请填写当前单位、院系及岗位</li>
+            <li><strong>20XX – 20XX：</strong> 请填写博士 / 硕士 / 本科阶段信息</li>
+            <li><strong>20XX – 20XX：</strong> 请填写访学、联合培养或企业经历（如有）</li>
+          </ul>
+        </section>
+
+        <section id="projects">
+          <h2>科研项目</h2>
+          <ul class="bullet-list">
+            <li><strong>国家自然科学基金区域创新发展联合基金重点项目</strong>：智能网联汽车一体化安全防护体系及关键技术（根据实际身份修改）</li>
+            <li>请继续补充主持或参与的国家级 / 省部级 / 横向项目</li>
+            <li>建议按“项目名称 + 项目来源 + 起止时间 + 角色”格式填写</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>代表论文</h2>
+          <ol class="paper-list">
+            <li>作者. 论文题目. <em>期刊 / 会议名称</em>, 年份. （请替换为真实论文）</li>
+            <li>作者. 论文题目. <em>期刊 / 会议名称</em>, 年份.</li>
+            <li>作者. 论文题目. <em>期刊 / 会议名称</em>, 年份.</li>
+            <li>建议优先展示近 5 年代表作，并补充 CCF、JCR 或中科院分区信息。</li>
+          </ol>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2>新闻动态</h2>
+          <div class="news-item"><span class="news-date">[2026-04]</span> 个人主页 GitHub Pages 版本上线。</div>
+          <div class="news-item"><span class="news-date">[待更新]</span> 可在这里发布论文录用、项目立项、学生获奖等消息。</div>
+          <div class="news-item"><span class="news-date">[待更新]</span> 建议只保留最近 5–8 条，避免首页过长。</div>
+        </section>
+
+        <section id="teaching">
+          <h2>教学与招生</h2>
+          <ul class="bullet-list">
+            <li>本科课程：请填写课程名称</li>
+            <li>研究生课程：请填写课程名称</li>
+            <li>招生方向：车联网安全、网络安全、隐私计算等</li>
+            <li>欢迎对学术研究有兴趣、基础扎实、认真负责的同学联系交流。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>学术服务</h2>
+          <ul class="bullet-list">
+            <li>期刊 / 会议审稿人（请按实际情况填写）</li>
+            <li>学会会员 / 专委会委员（如有）</li>
+            <li>竞赛指导 / 学术组织工作（如有）</li>
+          </ul>
+        </section>
+
+        <section class="contact-box" id="contact">
+          <h2>联系方式</h2>
+          <ul class="info-list">
+            <li><strong>Email：</strong><a href="mailto:your_email@example.com">your_email@example.com</a></li>
+            <li><strong>GitHub：</strong><a href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">github.com/dreamerlu</a></li>
+            <li><strong>地址：</strong>请填写学校 / 学院 / 实验室 / 办公室地址</li>
+          </ul>
+          <p class="small">如需添加 Google Scholar、ORCID、ResearchGate、CV 下载按钮，也可以直接在此区域继续扩展。</p>
+        </section>
+
+        <section>
+          <h2>页面说明</h2>
+          <ul class="bullet-list">
+            <li>这是一个无需依赖框架的静态页面，适合直接部署在 GitHub Pages。</li>
+            <li>当前已兼容桌面端和移动端显示。</li>
+            <li>后续可继续增加英文版、论文检索、下载简历、照片墙等模块。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Lu Wei. Powered by GitHub Pages. Last updated: April 2026.
+    </div>
+  </footer>
+</body>
+</html>
