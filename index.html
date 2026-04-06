@@ -168,6 +168,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
 
     .btn {
@@ -303,10 +304,6 @@
       background: linear-gradient(180deg, #fbfdff 0%, #f2f7fd 100%);
     }
 
-    .muted {
-      color: var(--muted);
-    }
-
     .small {
       color: var(--muted);
       font-size: 0.93rem;
@@ -362,16 +359,16 @@
   <header>
     <div class="container nav">
       <div class="brand">
-        <strong>魏璐 / Lu Wei</strong>
-        <span>安徽大学 · 计算机科学与技术学院</span>
+        <strong id="brand-name">魏璐 / Lu Wei</strong>
+        <span id="brand-affiliation">安徽大学 · 计算机科学与技术学院</span>
       </div>
       <nav class="nav-links">
-        <a href="#about">个人简介</a>
-        <a href="#research">研究方向</a>
-        <a href="#publications">学术成果</a>
-        <a href="#projects">在研项目</a>
-        <a href="#awards">获奖情况</a>
-        <a href="#contact">联系方式</a>
+        <a id="nav-about" href="#about">个人简介</a>
+        <a id="nav-research" href="#research">研究方向</a>
+        <a id="nav-publications" href="#publications">学术成果</a>
+        <a id="nav-projects" href="#projects">在研项目</a>
+        <a id="nav-awards" href="#awards">获奖情况</a>
+        <a id="nav-contact" href="#contact">联系方式</a>
       </nav>
     </div>
   </header>
@@ -379,26 +376,26 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="profile-card">
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/24987464?v=4" alt="魏璐" />
-        <div class="avatar-note">当前照片位置先使用 GitHub 头像占位，后续可替换为正式个人照片。</div>
+        <img class="avatar" src="data:image/jpeg;base64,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" alt="魏璐" />
+        <div class="avatar-note" id="avatar-note">已替换为你上传的正式照片。</div>
       </div>
 
       <div class="hero-text">
-        <h1>魏璐</h1>
-        <p class="subtitle">副教授 · 博士生导师（学术型、专业型）</p>
-        <p>
+        <h1 id="hero-name">魏璐</h1>
+        <p class="subtitle" id="hero-subtitle">副教授 · 博士生导师（学术型、专业型）</p>
+        <p id="hero-bio">
           魏璐，安徽大学计算机科学与技术学院副教授、博士生导师。2022 年 6 月博士毕业于安徽大学计算机科学与技术学院，毕业后留校任教。长期从事车联网安全与隐私保护、区块链、应用密码学等领域研究，在 IEEE TDSC、IEEE TIFS、IEEE JSAC、IEEE TMC 等高水平期刊发表论文 30 余篇。
         </p>
 
         <div class="tag-row">
-          <span class="tag">车联网安全与隐私保护</span>
-          <span class="tag">区块链</span>
-          <span class="tag">应用密码学</span>
-          <span class="tag">人工智能安全</span>
+          <span class="tag" id="tag-1">车联网安全与隐私保护</span>
+          <span class="tag" id="tag-2">区块链</span>
+          <span class="tag" id="tag-3">应用密码学</span>
+          <span class="tag" id="tag-4">人工智能安全</span>
         </div>
 
         <div class="button-row">
-          <a class="btn btn-primary" href="mailto:weilu@ahu.edu.cn">联系我</a>
+          <a class="btn btn-primary" id="contact-btn" href="mailto:weilu@ahu.edu.cn">联系我</a>
           <a class="btn btn-secondary" href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">GitHub</a>
         </div>
 
@@ -539,7 +536,7 @@
     <div class="lang-panel" id="panel-en">
       <div class="layout">
         <div>
-          <section>
+          <section id="en-about">
             <h2>Biography</h2>
             <p>
               Lu Wei is an Associate Professor and Ph.D. supervisor at Anhui University. He received his Ph.D. degree from the School of Computer Science and Technology, Anhui University, in June 2022, and has remained at the university since graduation. His research interests include vehicular network security and privacy preservation, blockchain, and applied cryptography. He has published more than 30 papers in leading venues such as <em>IEEE Transactions on Dependable and Secure Computing</em>, <em>IEEE Transactions on Information Forensics and Security</em>, <em>IEEE Journal on Selected Areas in Communications</em>, and <em>IEEE Transactions on Mobile Computing</em>.
@@ -573,7 +570,7 @@
             </div>
           </section>
 
-          <section>
+          <section id="en-research">
             <h2>Research Interests</h2>
             <ol>
               <li>Vehicular network security and privacy preservation (cryptographic protocols, intrusion detection, etc.)</li>
@@ -591,7 +588,7 @@
             </ul>
           </section>
 
-          <section>
+          <section id="en-publications">
             <h2>Publications</h2>
             <ol>
               <li>Lu Wei, Yongjuan Zhang, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. A Blockchain-Driven Hierarchical Authentication and Key Agreement Scheme for VANETs With Cloud-Edge Collaboration. <em>IEEE Transactions on Information Forensics and Security</em>, 2025, 20: 6413-6428. [CCF A]</li>
@@ -607,7 +604,7 @@
             </ol>
           </section>
 
-          <section>
+          <section id="en-projects">
             <h2>Ongoing Projects</h2>
             <ul>
               <li>National Natural Science Foundation of China (General Program): Zero-trust-driven endogenous secure data sharing mechanism for intelligent connected vehicles (62572001, Jan. 2026 – Dec. 2029), PI.</li>
@@ -618,7 +615,7 @@
         </div>
 
         <div>
-          <section>
+          <section id="en-awards">
             <h2>Awards</h2>
             <ol>
               <li>Best Paper Award, IEEE TrustCom 2024</li>
@@ -648,7 +645,7 @@
             <div class="news-item"><span class="news-date">[Coming Soon]</span>Additional academic news can be added later.</div>
           </section>
 
-          <section class="contact-box">
+          <section class="contact-box" id="en-contact">
             <h2>Contact</h2>
             <ul>
               <li><strong>Email:</strong> <a href="mailto:weilu@ahu.edu.cn">weilu@ahu.edu.cn</a></li>
@@ -663,12 +660,88 @@
   </main>
 
   <footer>
-    <div class="container">
-      © 2026 Lu Wei. Powered by GitHub Pages.
+    <div class="container" id="footer-text">
+      © 2026 魏璐. Powered by GitHub Pages.
     </div>
   </footer>
 
   <script>
+    const topContent = {
+      zh: {
+        title: '魏璐 | 安徽大学个人主页',
+        description: '魏璐，安徽大学副教授、博士生导师，研究方向包括车联网安全与隐私保护、区块链、应用密码学。',
+        brandName: '魏璐 / Lu Wei',
+        brandAffiliation: '安徽大学 · 计算机科学与技术学院',
+        nav: {
+          about: ['个人简介', '#about'],
+          research: ['研究方向', '#research'],
+          publications: ['学术成果', '#publications'],
+          projects: ['在研项目', '#projects'],
+          awards: ['获奖情况', '#awards'],
+          contact: ['联系方式', '#contact']
+        },
+        heroName: '魏璐',
+        heroSubtitle: '副教授 · 博士生导师（学术型、专业型）',
+        heroBio: '魏璐，安徽大学计算机科学与技术学院副教授、博士生导师。2022 年 6 月博士毕业于安徽大学计算机科学与技术学院，毕业后留校任教。长期从事车联网安全与隐私保护、区块链、应用密码学等领域研究，在 IEEE TDSC、IEEE TIFS、IEEE JSAC、IEEE TMC 等高水平期刊发表论文 30 余篇。',
+        avatarNote: '已替换为你上传的正式照片。',
+        tags: ['车联网安全与隐私保护', '区块链', '应用密码学', '人工智能安全'],
+        contactBtn: '联系我',
+        footer: '© 2026 魏璐. Powered by GitHub Pages.'
+      },
+      en: {
+        title: 'Lu Wei | Personal Homepage',
+        description: 'Lu Wei is an Associate Professor and Ph.D. supervisor at Anhui University. His research interests include vehicular network security, blockchain, and applied cryptography.',
+        brandName: 'Lu Wei / 魏璐',
+        brandAffiliation: 'Anhui University · School of Computer Science and Technology',
+        nav: {
+          about: ['Biography', '#en-about'],
+          research: ['Research', '#en-research'],
+          publications: ['Publications', '#en-publications'],
+          projects: ['Projects', '#en-projects'],
+          awards: ['Awards', '#en-awards'],
+          contact: ['Contact', '#en-contact']
+        },
+        heroName: 'Lu Wei',
+        heroSubtitle: 'Associate Professor · Ph.D. Supervisor',
+        heroBio: 'Lu Wei is an Associate Professor and Ph.D. supervisor at the School of Computer Science and Technology, Anhui University. He received his Ph.D. degree from Anhui University in June 2022 and has remained at the university since graduation. His research interests include vehicular network security and privacy preservation, blockchain, and applied cryptography. He has published more than 30 papers in leading venues such as IEEE TDSC, IEEE TIFS, IEEE JSAC, and IEEE TMC.',
+        avatarNote: 'Updated with the uploaded formal portrait.',
+        tags: ['Vehicular Network Security', 'Blockchain', 'Applied Cryptography', 'AI Security'],
+        contactBtn: 'Contact',
+        footer: '© 2026 Lu Wei. Powered by GitHub Pages.'
+      }
+    };
+
+    function applyTopContent(lang) {
+      const t = topContent[lang];
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.title = t.title;
+      document.querySelector('meta[name="description"]').setAttribute('content', t.description);
+      document.getElementById('brand-name').textContent = t.brandName;
+      document.getElementById('brand-affiliation').textContent = t.brandAffiliation;
+      document.getElementById('nav-about').textContent = t.nav.about[0];
+      document.getElementById('nav-about').setAttribute('href', t.nav.about[1]);
+      document.getElementById('nav-research').textContent = t.nav.research[0];
+      document.getElementById('nav-research').setAttribute('href', t.nav.research[1]);
+      document.getElementById('nav-publications').textContent = t.nav.publications[0];
+      document.getElementById('nav-publications').setAttribute('href', t.nav.publications[1]);
+      document.getElementById('nav-projects').textContent = t.nav.projects[0];
+      document.getElementById('nav-projects').setAttribute('href', t.nav.projects[1]);
+      document.getElementById('nav-awards').textContent = t.nav.awards[0];
+      document.getElementById('nav-awards').setAttribute('href', t.nav.awards[1]);
+      document.getElementById('nav-contact').textContent = t.nav.contact[0];
+      document.getElementById('nav-contact').setAttribute('href', t.nav.contact[1]);
+      document.getElementById('hero-name').textContent = t.heroName;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('hero-bio').textContent = t.heroBio;
+      document.getElementById('avatar-note').textContent = t.avatarNote;
+      document.getElementById('tag-1').textContent = t.tags[0];
+      document.getElementById('tag-2').textContent = t.tags[1];
+      document.getElementById('tag-3').textContent = t.tags[2];
+      document.getElementById('tag-4').textContent = t.tags[3];
+      document.getElementById('contact-btn').textContent = t.contactBtn;
+      document.getElementById('footer-text').textContent = t.footer;
+    }
+
     function setLang(lang) {
       const zh = document.getElementById('panel-zh');
       const en = document.getElementById('panel-en');
@@ -680,17 +753,17 @@
         en.classList.add('active');
         btnZh.classList.remove('active');
         btnEn.classList.add('active');
-        document.documentElement.lang = 'en';
-        document.title = 'Lu Wei | Personal Homepage';
+        applyTopContent('en');
       } else {
         en.classList.remove('active');
         zh.classList.add('active');
         btnEn.classList.remove('active');
         btnZh.classList.add('active');
-        document.documentElement.lang = 'zh-CN';
-        document.title = '魏璐 | 安徽大学个人主页';
+        applyTopContent('zh');
       }
     }
+
+    applyTopContent('zh');
   </script>
 </body>
 </html>
