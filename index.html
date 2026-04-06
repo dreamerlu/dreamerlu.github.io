@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lu Wei | Personal Homepage</title>
-  <meta name="description" content="Lu Wei 的个人学术主页" />
+  <title>魏璐 | 安徽大学个人主页</title>
+  <meta name="description" content="魏璐，安徽大学副教授、博士生导师，研究方向包括车联网安全与隐私保护、区块链、应用密码学。" />
   <style>
     :root {
-      --primary: #114a8d;
-      --primary-dark: #0d3970;
-      --accent: #1d6fd6;
-      --bg: #f5f8fc;
+      --primary: #0f4c97;
+      --primary-dark: #0b3568;
+      --accent: #1f73d2;
+      --bg: #f4f8fc;
       --card: #ffffff;
       --text: #1f2a37;
-      --muted: #5f6b7a;
-      --line: #d8e2ef;
-      --shadow: 0 10px 30px rgba(17, 74, 141, 0.08);
-      --max-width: 1120px;
+      --muted: #66758a;
+      --line: #d8e3f0;
+      --soft: #eef5fc;
+      --shadow: 0 12px 30px rgba(15, 76, 151, 0.08);
+      --max-width: 1180px;
     }
 
     * { box-sizing: border-box; }
@@ -26,7 +27,7 @@
       font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       color: var(--text);
       background: var(--bg);
-      line-height: 1.75;
+      line-height: 1.78;
     }
 
     a {
@@ -45,24 +46,34 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(216, 226, 239, 0.8);
+      border-bottom: 1px solid rgba(216, 227, 240, 0.85);
     }
 
     .nav {
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      min-height: 68px;
     }
 
     .brand {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.3px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-size: 1.16rem;
+      color: var(--primary-dark);
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .nav-links {
@@ -74,37 +85,40 @@
 
     .nav-links a {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .hero {
-      background: linear-gradient(135deg, #eaf2fb 0%, #f8fbff 55%, #eef5fd 100%);
+      background: linear-gradient(135deg, #e7f0fb 0%, #f9fbfe 55%, #eef5fd 100%);
       border-bottom: 1px solid var(--line);
     }
 
     .hero-inner {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 42px;
+      grid-template-columns: 280px 1fr;
+      gap: 38px;
       align-items: center;
-      padding: 48px 0;
+      padding: 44px 0 40px;
+    }
+
+    .profile-card, section {
+      background: var(--card);
+      border: 1px solid rgba(216, 227, 240, 0.8);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
     }
 
     .profile-card {
-      background: var(--card);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
       padding: 20px;
-      border: 1px solid rgba(216, 226, 239, 0.7);
     }
 
     .avatar {
       width: 100%;
-      aspect-ratio: 1 / 1.1;
-      object-fit: cover;
+      aspect-ratio: 1 / 1.08;
       border-radius: 16px;
       border: 1px solid var(--line);
-      background: #eef4fb;
+      object-fit: cover;
+      background: var(--soft);
     }
 
     .avatar-note {
@@ -115,14 +129,14 @@
     }
 
     .hero-text h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
+      line-height: 1.16;
       color: var(--primary-dark);
     }
 
     .subtitle {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: var(--muted);
       font-size: 1.08rem;
     }
@@ -140,12 +154,14 @@
     }
 
     .tag {
+      display: inline-flex;
+      align-items: center;
       padding: 7px 12px;
-      background: rgba(29, 111, 214, 0.08);
-      color: var(--primary);
       border-radius: 999px;
+      background: rgba(31, 115, 210, 0.09);
+      color: var(--primary);
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .button-row {
@@ -160,9 +176,10 @@
       justify-content: center;
       padding: 11px 18px;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       border: 1px solid transparent;
       transition: 0.2s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -177,31 +194,51 @@
 
     .btn-secondary {
       background: #fff;
-      border-color: var(--line);
       color: var(--primary);
+      border-color: var(--line);
     }
 
     .btn-secondary:hover {
-      background: #f7faff;
+      background: #f8fbff;
       text-decoration: none;
     }
 
-    main {
-      padding: 34px 0 70px;
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    .grid {
+    .lang-switch button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-switch button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      padding: 30px 0 72px;
+    }
+
+    .layout {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 24px;
+      align-items: start;
     }
 
     section {
-      background: var(--card);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
       padding: 28px;
-      border: 1px solid rgba(216, 226, 239, 0.75);
       margin-bottom: 24px;
     }
 
@@ -210,27 +247,41 @@
       padding-left: 12px;
       border-left: 4px solid var(--primary);
       color: var(--primary-dark);
-      font-size: 1.28rem;
+      font-size: 1.25rem;
     }
 
-    .info-list, .timeline, .paper-list, .bullet-list {
-      margin: 0;
-      padding-left: 20px;
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin-top: 16px;
     }
 
-    .info-list li, .timeline li, .paper-list li, .bullet-list li {
-      margin-bottom: 10px;
+    .info-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fbfe;
+      border: 1px solid var(--line);
     }
 
-    .highlight {
+    .info-item .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .info-item .value {
       font-weight: 700;
       color: var(--primary-dark);
     }
 
-    .small {
-      color: var(--muted);
-      font-size: 0.94rem;
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
     }
+
+    li { margin-bottom: 10px; }
 
     .news-item {
       padding: 12px 0;
@@ -252,24 +303,27 @@
       background: linear-gradient(180deg, #fbfdff 0%, #f2f7fd 100%);
     }
 
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+
     footer {
-      padding: 28px 0 40px;
+      padding: 24px 0 40px;
+      text-align: center;
       color: var(--muted);
       font-size: 0.92rem;
-      text-align: center;
     }
 
-    code.inline {
-      background: #eef4fb;
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: var(--primary-dark);
-      font-family: Consolas, monospace;
-      font-size: 0.9em;
-    }
-
-    @media (max-width: 900px) {
-      .hero-inner, .grid {
+    @media (max-width: 960px) {
+      .hero-inner, .layout {
         grid-template-columns: 1fr;
       }
 
@@ -291,11 +345,15 @@
       }
 
       .hero-inner {
-        padding: 28px 0 36px;
+        padding: 28px 0 34px;
       }
 
       section {
         padding: 22px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -303,12 +361,16 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">Lu Wei / 吕巍</div>
+      <div class="brand">
+        <strong>魏璐 / Lu Wei</strong>
+        <span>安徽大学 · 计算机科学与技术学院</span>
+      </div>
       <nav class="nav-links">
         <a href="#about">个人简介</a>
         <a href="#research">研究方向</a>
-        <a href="#projects">项目与论文</a>
-        <a href="#teaching">教学招生</a>
+        <a href="#publications">学术成果</a>
+        <a href="#projects">在研项目</a>
+        <a href="#awards">获奖情况</a>
         <a href="#contact">联系方式</a>
       </nav>
     </div>
@@ -317,148 +379,318 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="profile-card">
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/24987464?v=4" alt="Lu Wei" />
-        <div class="avatar-note">当前使用的是 GitHub 头像，你可以稍后替换为正式证件照或学术照片。</div>
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/24987464?v=4" alt="魏璐" />
+        <div class="avatar-note">当前照片位置先使用 GitHub 头像占位，后续可替换为正式个人照片。</div>
       </div>
 
       <div class="hero-text">
-        <h1>Lu Wei / 吕巍</h1>
-        <p class="subtitle">个人学术主页 · GitHub Pages 版本</p>
+        <h1>魏璐</h1>
+        <p class="subtitle">副教授 · 博士生导师（学术型、专业型）</p>
         <p>
-          欢迎访问我的个人主页。该页面参考了国内高校教师主页的布局方式，适合展示
-          <span class="highlight">个人简介、研究方向、科研项目、代表论文、教学与招生信息</span>。
-          当前内容已为你预置为可直接修改的模板，后续只需要替换文字即可正式使用。
+          魏璐，安徽大学计算机科学与技术学院副教授、博士生导师。2022 年 6 月博士毕业于安徽大学计算机科学与技术学院，毕业后留校任教。长期从事车联网安全与隐私保护、区块链、应用密码学等领域研究，在 IEEE TDSC、IEEE TIFS、IEEE JSAC、IEEE TMC 等高水平期刊发表论文 30 余篇。
         </p>
 
         <div class="tag-row">
-          <span class="tag">智能网联汽车安全</span>
-          <span class="tag">网络与信息安全</span>
-          <span class="tag">隐私保护</span>
-          <span class="tag">学术主页</span>
+          <span class="tag">车联网安全与隐私保护</span>
+          <span class="tag">区块链</span>
+          <span class="tag">应用密码学</span>
+          <span class="tag">人工智能安全</span>
         </div>
 
         <div class="button-row">
-          <a class="btn btn-primary" href="mailto:your_email@example.com">联系我</a>
+          <a class="btn btn-primary" href="mailto:weilu@ahu.edu.cn">联系我</a>
           <a class="btn btn-secondary" href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+
+        <div class="lang-switch" aria-label="language switch">
+          <button id="btn-zh" class="active" type="button" onclick="setLang('zh')">中文</button>
+          <button id="btn-en" type="button" onclick="setLang('en')">English</button>
         </div>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <div class="grid">
-      <div>
-        <section id="about">
-          <h2>个人简介</h2>
-          <p>
-            我目前从事 <strong>智能网联汽车安全、网络安全与隐私保护</strong> 相关研究。
-            本页面可用于展示个人学术履历、科研成果、项目情况与招生信息。
-            若你希望与学院主页风格更接近，可以继续补充单位名称、职称、导师身份、办公室地址等内容。
-          </p>
-          <ul class="info-list">
-            <li><strong>单位：</strong>请在此填写你的学校 / 学院 / 实验室名称</li>
-            <li><strong>职称：</strong>请填写讲师 / 副教授 / 教授 / 博士研究生等信息</li>
-            <li><strong>邮箱：</strong><a href="mailto:your_email@example.com">your_email@example.com</a></li>
-            <li><strong>办公地点：</strong>请填写具体办公室或实验室地址</li>
-            <li><strong>个人简介：</strong>这里建议写 120–180 字，概括研究基础、研究兴趣和代表性成果。</li>
-          </ul>
-          <p class="small">
-            提示：你可以直接在 <code class="inline">index.html</code> 中搜索 <code class="inline">your_email@example.com</code> 或“请填写”来快速替换模板内容。
-          </p>
-        </section>
+    <div class="lang-panel active" id="panel-zh">
+      <div class="layout">
+        <div>
+          <section id="about">
+            <h2>个人简介</h2>
+            <p>
+              2022年6月博士毕业于安徽大学计算机科学与技术学院，毕业后留校任教。长期从事车联网安全与隐私保护、区块链、应用密码学等领域的研究工作。近年来，在 IEEE Transactions on Dependable and Secure Computing (IEEE TDSC)、IEEE Transactions on Information Forensics and Security (IEEE TIFS)、IEEE Journal on Selected Areas in Communications (IEEE JSAC)、IEEE Transactions on Mobile Computing (IEEE TMC) 等网络与信息安全领域顶级期刊上发表论文30余篇。主持国家自然科学基金面上项目、国家自然科学基金青年项目以及政府、企业等委托横向项目多项，参与国家自然科学基金联合基金重点项目、国家自然科学基金面上项目等纵向项目多项。荣获2023年度安徽省自然科学三等奖、中国（大湾区）智慧城市大会2024年度区块链创新人物奖、IEEE TrustCom 2024最佳论文奖、2023年度安徽省优秀博士论文、2022年度ACM合肥分会优秀博士论文等奖励。
+            </p>
 
-        <section id="research">
-          <h2>研究方向</h2>
-          <ul class="bullet-list">
-            <li>智能网联汽车安全防护</li>
-            <li>车联网通信安全与身份认证</li>
-            <li>数据安全与隐私保护</li>
-            <li>应用密码学 / 区块链 / 可信计算（可按需保留或删除）</li>
-          </ul>
-        </section>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="label">单位</span>
+                <span class="value">安徽大学</span>
+              </div>
+              <div class="info-item">
+                <span class="label">技术职称</span>
+                <span class="value">副教授</span>
+              </div>
+              <div class="info-item">
+                <span class="label">导师类型</span>
+                <span class="value">博士生导师（学术型、专业型）</span>
+              </div>
+              <div class="info-item">
+                <span class="label">招生专业</span>
+                <span class="value">计算机科学与技术、计算机技术、软件工程</span>
+              </div>
+              <div class="info-item">
+                <span class="label">电子邮箱</span>
+                <span class="value"><a href="mailto:weilu@ahu.edu.cn">weilu@ahu.edu.cn</a></span>
+              </div>
+              <div class="info-item">
+                <span class="label">个人主页</span>
+                <span class="value"><a href="https://dreamerlu.github.io/" target="_blank" rel="noreferrer">dreamerlu.github.io</a></span>
+              </div>
+            </div>
+          </section>
 
-        <section>
-          <h2>教育与工作经历</h2>
-          <ul class="timeline">
-            <li><strong>20XX – 至今：</strong> 请填写当前单位、院系及岗位</li>
-            <li><strong>20XX – 20XX：</strong> 请填写博士 / 硕士 / 本科阶段信息</li>
-            <li><strong>20XX – 20XX：</strong> 请填写访学、联合培养或企业经历（如有）</li>
-          </ul>
-        </section>
+          <section id="research">
+            <h2>研究方向</h2>
+            <ol>
+              <li>车联网安全与隐私保护（密码协议、入侵检测等）</li>
+              <li>区块链</li>
+              <li>应用密码学</li>
+            </ol>
+          </section>
 
-        <section id="projects">
-          <h2>科研项目</h2>
-          <ul class="bullet-list">
-            <li><strong>国家自然科学基金区域创新发展联合基金重点项目</strong>：智能网联汽车一体化安全防护体系及关键技术（根据实际身份修改）</li>
-            <li>请继续补充主持或参与的国家级 / 省部级 / 横向项目</li>
-            <li>建议按“项目名称 + 项目来源 + 起止时间 + 角色”格式填写</li>
-          </ul>
-        </section>
+          <section>
+            <h2>教育与工作经历</h2>
+            <ul>
+              <li><strong>教育经历：</strong>2022年6月博士毕业于安徽大学计算机科学与技术学院。</li>
+              <li><strong>工作经历：</strong>2022年6月–2024年12月，安徽大学计算机科学与技术学院，讲师。</li>
+              <li><strong>工作经历：</strong>2024年12月–至今，安徽大学计算机科学与技术学院，副教授。</li>
+            </ul>
+          </section>
 
-        <section>
-          <h2>代表论文</h2>
-          <ol class="paper-list">
-            <li>作者. 论文题目. <em>期刊 / 会议名称</em>, 年份. （请替换为真实论文）</li>
-            <li>作者. 论文题目. <em>期刊 / 会议名称</em>, 年份.</li>
-            <li>作者. 论文题目. <em>期刊 / 会议名称</em>, 年份.</li>
-            <li>建议优先展示近 5 年代表作，并补充 CCF、JCR 或中科院分区信息。</li>
-          </ol>
-        </section>
+          <section id="publications">
+            <h2>学术成果</h2>
+            <ol>
+              <li>Lu Wei, Yongjuan Zhang, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. A Blockchain-Driven Hierarchical Authentication and Key Agreement Scheme for VANETs With Cloud-Edge Collaboration. <em>IEEE Transactions on Information Forensics and Security</em>, 2025, 20: 6413-6428. 【CCF A类期刊】</li>
+              <li>Lu Wei, Yuanzhi Cao, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. Game Theory and Trust Management Driven Dynamic Proof-of-Work Blockchain Consensus Algorithm for Securing Internet of Vehicles. <em>IEEE Transactions on Mobile Computing</em>, 2025, DOI: 10.1109/TMC.2025.3592973. 【CCF A类期刊】</li>
+              <li>Lu Wei, Jie Cui, Hong Zhong, Irina Bolodurina, Lu Liu. A Lightweight and Conditional Privacy-Preserving Authenticated Key Agreement Scheme with Multi-TA Model for Fog-based VANETs. <em>IEEE Transactions on Dependable and Secure Computing</em>, 2023, 20(1): 422-436. 【CCF A类期刊】</li>
+              <li>Lu Wei, Yongjuan Zhang, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. A Threshold-based Full-decentralized Authentication and Key Agreement Scheme for VANETs Powered by Consortium Blockchain. <em>IEEE Transactions on Mobile Computing</em>, 2024, 23(12): 12505-12521. 【CCF A类期刊】</li>
+              <li>Lu Wei, Jie Cui, Hong Zhong, Irina Bolodurina, Chengjie Gu, Debiao He. A Decentralized Authenticated Key Agreement Scheme Based on Smart Contract for Securing Vehicular Ad-hoc Networks. <em>IEEE Transactions on Mobile Computing</em>, 2024, 23(5): 4318-4333. 【CCF A类期刊】</li>
+              <li>Lu Wei, Jie Cui, Hong Zhong, Yan Xu, Lu Liu. Proven Secure Tree-based Authenticated Key Agreement for Securing V2V and V2I Communications in VANETs. <em>IEEE Transactions on Mobile Computing</em>, 2022, 21(9): 3280-3297. 【CCF A类期刊】</li>
+              <li>Lu Wei, Jie Cui, Yan Xu, Jiujun Cheng, Hong Zhong. Secure and Lightweight Conditional Privacy-Preserving Authentication for Securing Traffic Emergency Messages in VANETs. <em>IEEE Transactions on Information Forensics and Security</em>, 2021, 16(6): 1681-1695. 【CCF A类期刊】</li>
+              <li>Lu Wei, Yujia Zhong, Jie Cui, Irina Bolodurina, Jiaxin Li, Hong Zhong. Blockchain-based Asynchronous Authentication and Key Agreement Scheme for Securing VANETs. <em>IEEE Transactions on Dependable and Secure Computing</em>, 2026. 【CCF A类期刊】</li>
+              <li>Lu Wei, Jie Yang, Hulin Jin, Jie Cui, Jiaxin Li, Debiao He. Sustainable Learning-Based Intrusion Detection System for VANETs. <em>IEEE Transactions on Intelligent Transportation Systems</em>, 2025, 26(7): 10080-10091. 【CCF B类期刊】</li>
+              <li>Jie Cui, *Jing Zhang, *Lu Wei, Minghui Zhu, Hong Zhong, Geyong Min. Multi-Authority Ciphertext-Policy Attribute-based Encryption with Hidden Policy for Securing Internet-of-Vehicles. In: <em>The 23rd IEEE International Conference on Trust, Security and Privacy in Computing and Communications (IEEE TrustCom 2024)</em>. 【CCF C类会议最佳论文奖】【共同通讯作者】</li>
+            </ol>
+          </section>
+
+          <section id="projects">
+            <h2>在研项目</h2>
+            <ul>
+              <li>国家自然科学基金面上项目：零信任驱动的智能网联汽车内生安全数据共享机制研究（62572001，2026.1–2029.12），主持。</li>
+              <li>国家自然科学基金青年项目：联盟链驱动的车联网可认证密钥协商机制研究（62302008，2024.1–2026.12），主持。</li>
+              <li>政府、企业等在研委托横向项目，主持。</li>
+            </ul>
+          </section>
+        </div>
+
+        <div>
+          <section id="awards">
+            <h2>获奖情况</h2>
+            <ol>
+              <li>IEEE TrustCom 2024（CCF C类会议）最佳论文奖</li>
+              <li>2023年度安徽省自然科学三等奖</li>
+              <li>中国（大湾区）智慧城市大会2024年度区块链创新人物奖</li>
+              <li>安徽省大学生网络与分布式系统创新设计大赛优秀指导老师奖</li>
+              <li>2023年度安徽省优秀博士论文</li>
+              <li>2022年度ACM合肥分会优秀博士论文</li>
+              <li>2022年度安徽省优秀毕业研究生</li>
+              <li>指导学生获得研究生国家奖学金、安徽省大学生创新大赛金奖、安徽省大学生网络与分布式系统创新设计大赛一等奖等奖励</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>教学与招生</h2>
+            <ul>
+              <li><strong>主讲课程：</strong>操作系统（本科）、工程信息学（研究生）</li>
+              <li><strong>2026年招生方向：</strong>密码学、人工智能安全</li>
+              <li><strong>招生说明：</strong>欢迎对车联网安全、区块链、应用密码学、密码学及人工智能安全感兴趣的研究生联系交流。</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>新闻动态</h2>
+            <div class="news-item"><span class="news-date">[2026-04]</span>个人主页已上线，后续将持续更新论文、项目和招生信息。</div>
+            <div class="news-item"><span class="news-date">[待更新]</span>新闻动态栏目已预留，可继续补充论文录用、项目立项、学生获奖等信息。</div>
+            <div class="news-item"><span class="news-date">[待更新]</span>如需更新新闻内容，可直接联系或后续继续维护网站。</div>
+          </section>
+
+          <section class="contact-box" id="contact">
+            <h2>联系方式</h2>
+            <ul>
+              <li><strong>邮箱：</strong><a href="mailto:weilu@ahu.edu.cn">weilu@ahu.edu.cn</a></li>
+              <li><strong>GitHub：</strong><a href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">github.com/dreamerlu</a></li>
+              <li><strong>主页：</strong><a href="https://dreamerlu.github.io/" target="_blank" rel="noreferrer">https://dreamerlu.github.io/</a></li>
+            </ul>
+            <p class="small">办公地点和学术服务信息按你的要求暂不显示。</p>
+          </section>
+        </div>
       </div>
+    </div>
 
-      <div>
-        <section>
-          <h2>新闻动态</h2>
-          <div class="news-item"><span class="news-date">[2026-04]</span> 个人主页 GitHub Pages 版本上线。</div>
-          <div class="news-item"><span class="news-date">[待更新]</span> 可在这里发布论文录用、项目立项、学生获奖等消息。</div>
-          <div class="news-item"><span class="news-date">[待更新]</span> 建议只保留最近 5–8 条，避免首页过长。</div>
-        </section>
+    <div class="lang-panel" id="panel-en">
+      <div class="layout">
+        <div>
+          <section>
+            <h2>Biography</h2>
+            <p>
+              Lu Wei is an Associate Professor and Ph.D. supervisor at Anhui University. He received his Ph.D. degree from the School of Computer Science and Technology, Anhui University, in June 2022, and has remained at the university since graduation. His research interests include vehicular network security and privacy preservation, blockchain, and applied cryptography. He has published more than 30 papers in leading venues such as <em>IEEE Transactions on Dependable and Secure Computing</em>, <em>IEEE Transactions on Information Forensics and Security</em>, <em>IEEE Journal on Selected Areas in Communications</em>, and <em>IEEE Transactions on Mobile Computing</em>.
+            </p>
 
-        <section id="teaching">
-          <h2>教学与招生</h2>
-          <ul class="bullet-list">
-            <li>本科课程：请填写课程名称</li>
-            <li>研究生课程：请填写课程名称</li>
-            <li>招生方向：车联网安全、网络安全、隐私计算等</li>
-            <li>欢迎对学术研究有兴趣、基础扎实、认真负责的同学联系交流。</li>
-          </ul>
-        </section>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="label">Institution</span>
+                <span class="value">Anhui University</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Title</span>
+                <span class="value">Associate Professor</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Supervisor Type</span>
+                <span class="value">Ph.D. Supervisor (Academic / Professional)</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Enrollment Programs</span>
+                <span class="value">Computer Science and Technology, Computer Technology, Software Engineering</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Email</span>
+                <span class="value"><a href="mailto:weilu@ahu.edu.cn">weilu@ahu.edu.cn</a></span>
+              </div>
+              <div class="info-item">
+                <span class="label">Homepage</span>
+                <span class="value"><a href="https://dreamerlu.github.io/" target="_blank" rel="noreferrer">dreamerlu.github.io</a></span>
+              </div>
+            </div>
+          </section>
 
-        <section>
-          <h2>学术服务</h2>
-          <ul class="bullet-list">
-            <li>期刊 / 会议审稿人（请按实际情况填写）</li>
-            <li>学会会员 / 专委会委员（如有）</li>
-            <li>竞赛指导 / 学术组织工作（如有）</li>
-          </ul>
-        </section>
+          <section>
+            <h2>Research Interests</h2>
+            <ol>
+              <li>Vehicular network security and privacy preservation (cryptographic protocols, intrusion detection, etc.)</li>
+              <li>Blockchain</li>
+              <li>Applied cryptography</li>
+            </ol>
+          </section>
 
-        <section class="contact-box" id="contact">
-          <h2>联系方式</h2>
-          <ul class="info-list">
-            <li><strong>Email：</strong><a href="mailto:your_email@example.com">your_email@example.com</a></li>
-            <li><strong>GitHub：</strong><a href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">github.com/dreamerlu</a></li>
-            <li><strong>地址：</strong>请填写学校 / 学院 / 实验室 / 办公室地址</li>
-          </ul>
-          <p class="small">如需添加 Google Scholar、ORCID、ResearchGate、CV 下载按钮，也可以直接在此区域继续扩展。</p>
-        </section>
+          <section>
+            <h2>Education and Employment</h2>
+            <ul>
+              <li><strong>Education:</strong> Ph.D. in Computer Science and Technology, Anhui University, June 2022.</li>
+              <li><strong>Employment:</strong> Lecturer, School of Computer Science and Technology, Anhui University, June 2022 – December 2024.</li>
+              <li><strong>Employment:</strong> Associate Professor, School of Computer Science and Technology, Anhui University, December 2024 – Present.</li>
+            </ul>
+          </section>
 
-        <section>
-          <h2>页面说明</h2>
-          <ul class="bullet-list">
-            <li>这是一个无需依赖框架的静态页面，适合直接部署在 GitHub Pages。</li>
-            <li>当前已兼容桌面端和移动端显示。</li>
-            <li>后续可继续增加英文版、论文检索、下载简历、照片墙等模块。</li>
-          </ul>
-        </section>
+          <section>
+            <h2>Publications</h2>
+            <ol>
+              <li>Lu Wei, Yongjuan Zhang, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. A Blockchain-Driven Hierarchical Authentication and Key Agreement Scheme for VANETs With Cloud-Edge Collaboration. <em>IEEE Transactions on Information Forensics and Security</em>, 2025, 20: 6413-6428. [CCF A]</li>
+              <li>Lu Wei, Yuanzhi Cao, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. Game Theory and Trust Management Driven Dynamic Proof-of-Work Blockchain Consensus Algorithm for Securing Internet of Vehicles. <em>IEEE Transactions on Mobile Computing</em>, 2025, DOI: 10.1109/TMC.2025.3592973. [CCF A]</li>
+              <li>Lu Wei, Jie Cui, Hong Zhong, Irina Bolodurina, Lu Liu. A Lightweight and Conditional Privacy-Preserving Authenticated Key Agreement Scheme with Multi-TA Model for Fog-based VANETs. <em>IEEE Transactions on Dependable and Secure Computing</em>, 2023, 20(1): 422-436. [CCF A]</li>
+              <li>Lu Wei, Yongjuan Zhang, Jie Cui, Hong Zhong, Irina Bolodurina, Debiao He. A Threshold-based Full-decentralized Authentication and Key Agreement Scheme for VANETs Powered by Consortium Blockchain. <em>IEEE Transactions on Mobile Computing</em>, 2024, 23(12): 12505-12521. [CCF A]</li>
+              <li>Lu Wei, Jie Cui, Hong Zhong, Irina Bolodurina, Chengjie Gu, Debiao He. A Decentralized Authenticated Key Agreement Scheme Based on Smart Contract for Securing Vehicular Ad-hoc Networks. <em>IEEE Transactions on Mobile Computing</em>, 2024, 23(5): 4318-4333. [CCF A]</li>
+              <li>Lu Wei, Jie Cui, Hong Zhong, Yan Xu, Lu Liu. Proven Secure Tree-based Authenticated Key Agreement for Securing V2V and V2I Communications in VANETs. <em>IEEE Transactions on Mobile Computing</em>, 2022, 21(9): 3280-3297. [CCF A]</li>
+              <li>Lu Wei, Jie Cui, Yan Xu, Jiujun Cheng, Hong Zhong. Secure and Lightweight Conditional Privacy-Preserving Authentication for Securing Traffic Emergency Messages in VANETs. <em>IEEE Transactions on Information Forensics and Security</em>, 2021, 16(6): 1681-1695. [CCF A]</li>
+              <li>Lu Wei, Yujia Zhong, Jie Cui, Irina Bolodurina, Jiaxin Li, Hong Zhong. Blockchain-based Asynchronous Authentication and Key Agreement Scheme for Securing VANETs. <em>IEEE Transactions on Dependable and Secure Computing</em>, 2026. [CCF A]</li>
+              <li>Lu Wei, Jie Yang, Hulin Jin, Jie Cui, Jiaxin Li, Debiao He. Sustainable Learning-Based Intrusion Detection System for VANETs. <em>IEEE Transactions on Intelligent Transportation Systems</em>, 2025, 26(7): 10080-10091. [CCF B]</li>
+              <li>Jie Cui, *Jing Zhang, *Lu Wei, Minghui Zhu, Hong Zhong, Geyong Min. Multi-Authority Ciphertext-Policy Attribute-based Encryption with Hidden Policy for Securing Internet-of-Vehicles. In: <em>IEEE TrustCom 2024</em>. [CCF C Best Paper Award] [Co-corresponding author]</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Ongoing Projects</h2>
+            <ul>
+              <li>National Natural Science Foundation of China (General Program): Zero-trust-driven endogenous secure data sharing mechanism for intelligent connected vehicles (62572001, Jan. 2026 – Dec. 2029), PI.</li>
+              <li>National Natural Science Foundation of China (Young Scientists Fund): Consortium blockchain-driven authenticated key agreement mechanism for the Internet of Vehicles (62302008, Jan. 2024 – Dec. 2026), PI.</li>
+              <li>Government- and industry-sponsored ongoing commissioned projects, PI.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div>
+          <section>
+            <h2>Awards</h2>
+            <ol>
+              <li>Best Paper Award, IEEE TrustCom 2024</li>
+              <li>Third Prize of Anhui Provincial Natural Science Award, 2023</li>
+              <li>Blockchain Innovation Figure Award, Greater Bay Area Smart City Conference 2024</li>
+              <li>Outstanding Advisor Award, Anhui University Student Innovation Competition in Network and Distributed Systems</li>
+              <li>Outstanding Doctoral Dissertation of Anhui Province, 2023</li>
+              <li>Outstanding Doctoral Dissertation, ACM Hefei Chapter, 2022</li>
+              <li>Outstanding Graduate Student of Anhui Province, 2022</li>
+              <li>Students advised by him have won the National Scholarship for Graduate Students and provincial competition awards.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Teaching and Admissions</h2>
+            <ul>
+              <li><strong>Courses:</strong> Operating Systems (undergraduate), Engineering Informatics (graduate)</li>
+              <li><strong>Admission in 2026:</strong> Cryptography and AI Security</li>
+              <li><strong>Note:</strong> Prospective students interested in vehicular network security, blockchain, applied cryptography, cryptography, and AI security are welcome to contact him.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>News</h2>
+            <div class="news-item"><span class="news-date">[2026-04]</span>The personal homepage is now online.</div>
+            <div class="news-item"><span class="news-date">[Coming Soon]</span>This section will be updated with new publications, projects, and student achievements.</div>
+            <div class="news-item"><span class="news-date">[Coming Soon]</span>Additional academic news can be added later.</div>
+          </section>
+
+          <section class="contact-box">
+            <h2>Contact</h2>
+            <ul>
+              <li><strong>Email:</strong> <a href="mailto:weilu@ahu.edu.cn">weilu@ahu.edu.cn</a></li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/dreamerlu" target="_blank" rel="noreferrer">github.com/dreamerlu</a></li>
+              <li><strong>Homepage:</strong> <a href="https://dreamerlu.github.io/" target="_blank" rel="noreferrer">https://dreamerlu.github.io/</a></li>
+            </ul>
+            <p class="small">Office address and academic service information are intentionally omitted.</p>
+          </section>
+        </div>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      © 2026 Lu Wei. Powered by GitHub Pages. Last updated: April 2026.
+      © 2026 Lu Wei. Powered by GitHub Pages.
     </div>
   </footer>
+
+  <script>
+    function setLang(lang) {
+      const zh = document.getElementById('panel-zh');
+      const en = document.getElementById('panel-en');
+      const btnZh = document.getElementById('btn-zh');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'en') {
+        zh.classList.remove('active');
+        en.classList.add('active');
+        btnZh.classList.remove('active');
+        btnEn.classList.add('active');
+        document.documentElement.lang = 'en';
+        document.title = 'Lu Wei | Personal Homepage';
+      } else {
+        en.classList.remove('active');
+        zh.classList.add('active');
+        btnEn.classList.remove('active');
+        btnZh.classList.add('active');
+        document.documentElement.lang = 'zh-CN';
+        document.title = '魏璐 | 安徽大学个人主页';
+      }
+    }
+  </script>
 </body>
 </html>
